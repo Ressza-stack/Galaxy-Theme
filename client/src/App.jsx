@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { motion, useScroll, useSpring, AnimatePresence } from 'framer-motion';
-import Lenis from 'lenis';
 import { AuthProvider } from './hooks/useAuth';
 import Home from './pages/Home';
 import Login from './pages/Login';
@@ -34,15 +33,24 @@ export default function App() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 });
 
+  const [cursorPos, setCursorPos] = useState({ x: -100, y: -100 });
+  const [isHovering, setIsHovering] = useState(false);
+
   useEffect(() => {
-    const lenis = new Lenis({ duration: 1.2, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smooth: true });
-    function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
-    requestAnimationFrame(raf);
-    return () => lenis.destroy();
+    const handleMouseMove = (e) => {
+      setCursorPos({ x: e.clientX, y: e.clientY });
+      const target = e.target;
+      if (target.closest('a') || target.closest('button') || target.closest('input') || target.closest('textarea')) {
+        setIsHovering(true);
+      } else {
+        setIsHovering(false);
+      }
+    };
+    window.addEventListener('mousemove', handleMouseMove);
+    return () => window.removeEventListener('mousemove', handleMouseMove);
   }, []);
 
   useEffect(() => {
-    // Loading screen bertahan selama 3 detik
     const timer = setTimeout(() => { setIsLoading(false); }, 3000);
     return () => clearTimeout(timer);
   }, []);
@@ -59,6 +67,10 @@ export default function App() {
             <motion.div className="progress-bar" style={{ scaleX }} />
             <GalaxyBackground />
             <StardustTrail />
+            
+            <div className="cursor-dot" style={{ left: `${cursorPos.x}px`, top: `${cursorPos.y}px` }} />
+            <div className={`cursor-ring ${isHovering ? 'hovering' : ''}`} style={{ left: `${cursorPos.x}px`, top: `${cursorPos.y}px` }} />
+
             <PageTransitions>
               <Routes>
                 <Route path="/" element={<Home />} />

@@ -11,7 +11,7 @@ export default function LoadingScreen() {
           clearInterval(timer);
           return 100;
         }
-        return prev + Math.floor(Math.random() * 8) + 2; // Naik cepat
+        return prev + Math.floor(Math.random() * 8) + 2;
       });
     }, 50);
 
@@ -25,41 +25,21 @@ export default function LoadingScreen() {
       exit={{ opacity: 0, transition: { duration: 0.8, ease: "easeInOut" } }}
     >
       <div className="minimal-content">
-        
-        <motion.div 
-          className="minimal-header"
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
+        <motion.div className="minimal-header" initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
           DAMAR RESTU SANTOSO
         </motion.div>
 
-        <motion.div 
-          className="minimal-percentage"
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-        >
+        <motion.div className="minimal-percentage" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5, delay: 0.2 }}>
           {Math.min(progress, 100)}<span className="percent-sign">%</span>
         </motion.div>
 
         <div className="minimal-bar-bg">
-          <motion.div 
-            className="minimal-bar-fill"
-            style={{ width: `${Math.min(progress, 100)}%` }}
-          />
+          <motion.div className="minimal-bar-fill" style={{ width: `${Math.min(progress, 100)}%` }} />
         </div>
 
-        <motion.div 
-          className="minimal-subtext"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.4 }}
-        >
+        <motion.div className="minimal-subtext" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5, delay: 0.4 }}>
           LOADING ASSETS &amp; EXPERIENCES...
         </motion.div>
-        
       </div>
     </motion.div>
   );
